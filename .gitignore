@@ -1,0 +1,27 @@
+# Course material (copyrighted, ~100 MB): download from the course page, see README
+course_robot_mapping_ws13/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# ROS 2 build output
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Large recordings (keep bags local; commit results/plots instead)
+*.db3
+*.mcap
+rosbag2_*/
+
+# Octave exercise output (regenerate by running the sheet)
+exercises/*/plots/*.png
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
