@@ -17,6 +17,6 @@ hardware/<project_name>/
   data/          small sample logs (big bags stay local)
 ```
 Real-sensor checklist: measure the noise covariances yourself (log at rest, compute variance),
-calibrate odometry (P11), check timestamps and frames before blaming the filter.
+calibrate odometry (step 11), check timestamps and frames before blaming the filter.
 
 [← Roadmap](../README.md)

@@ -1,5 +1,7 @@
-# Course material (copyrighted, ~100 MB): download from the course page, see README
-course_robot_mapping_ws13/
+# Course PDFs (copyrighted): kept locally, download from the course page
+/*/1_study/
+# Large course datasets (14 MB)
+/12_graph_slam/3_code/data/
 
 # Python
 __pycache__/
@@ -19,7 +21,7 @@ ros2_ws/log/
 rosbag2_*/
 
 # Octave exercise output (regenerate by running the sheet)
-exercises/*/plots/*.png
+/*/3_code/**/plots/*.png
 
 # Editors / OS
 .vscode/
