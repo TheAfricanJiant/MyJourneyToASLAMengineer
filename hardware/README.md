@@ -2,7 +2,7 @@
 
 Physical robots and sensors where the algorithms from this repo get used for real.
 Each project gets its own folder here (or its own repo, linked below) with: the hardware
-(BOM, wiring, photos), the firmware/ROS 2 interface, which `robolab/` algorithms it uses, and results.
+(BOM, wiring, photos), the firmware/ROS 2 interface, which algorithms from the steps it uses, and results.
 
 | Project | What | Uses | Link |
 |---|---|---|---|

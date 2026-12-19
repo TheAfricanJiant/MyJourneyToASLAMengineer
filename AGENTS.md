@@ -7,11 +7,20 @@ Self-study of Stachniss's Robot Mapping course, ending in the student's own ROS 
 - The student writes the code and the math. Explain, review, give hints; no solutions unless asked.
 - Keep it simple: ONE folder per topic, short READMEs, pictures over text. Don't add new top-level folders or long docs.
 - Flow in each step: study → handwritten photos in `2_solutions/` → Octave → project. Review the photos there.
+- ROS 2 + Gazebo from step 01, one basic URDF, sensors added only when a step needs them. No separate Python simulator. The student already knows ROS.
+- When asked to change the docs, change only the docs: don't build packages or run simulations.
+- Never download anything over 50 MB.
+- Each step gets `2_solutions/solutionsNN.md`: every question, its answer (handwritten-style blue-pen page for the hand questions, labelled "made with Claude"), then the code with file, line and test. The student pastes the code. Link all of it from the step README, and tick a box once the work is checked.
 - Progress: tick the step README's boxes; move 👉 / ✅ in the main README table and the "Now" link.
 
 ## Layout: `NN_topic/`
 - `1_study/` PDFs (gitignored) · `2_solutions/` photos · `3_code/` Octave framework · `4_project/` brief + results
-- `robolab/` (from step 01) shared Python package · `ros2_ws/` (from step 07) · `hardware/` real robots
+- Projects: `4_project/projectNN.md` (short step-by-step guide tied to the lecture), `wsNN_solution/` (finished and tested, written by Claude), `wsNN/` (the student builds here). Package is always `my_robot`; each step starts from the previous step's package. Source only one workspace.
+- `02_bayes_filter/3_code/` is the student's May 2026 first pass (Python). Scripts 1 to 6 are correct; script 7's noise was guessed. Later steps build on it.
+- Perfect Gazebo data gets known noise from a small node (`/odom` → `/odom_noisy`), so filters can be tested.
+- Steps 03 to 06 share one recording, `run1` (a local copy is in `ws03_solution/run1`, gitignored). Steps 03 to 06 add files to the same package; step 07 is a trimmed package with IMU, `robot_localization` and the TurtleBot3.
+- Run one Gazebo at a time when measuring: an overloaded computer loses messages and changes the results.
+- `hardware/` real robots
 - Untouched course originals (read-only backup): `../study_Kalman/course_robot_mapping_ws13/`
 
 ## Octave

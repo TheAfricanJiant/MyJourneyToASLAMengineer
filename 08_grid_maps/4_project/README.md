@@ -1,19 +1,19 @@
-# Build: Occupancy grid mapping (course data → Gazebo)
+# Build: Map a room
 
-**Theory:** L10 (`slam10`), PR ch. 9. Sheet 7 (`gridmaps_framework`).
-**Builds on:** step 01, step 07 (poses from your filter). **Feeds into:** step 09 (map to localize in), step 10, step 13.
+**ROS?** Yes, after the Octave sheet.
 
-## Build
-- `robolab/mapping/grid.py`: log-odds occupancy grid, inverse sensor model, Bresenham ray casting.
-- Run on `csail.log` from the framework (compare against `gridmap_0.1.png`).
-- In ROS: subscribe `/scan` + a pose source, publish `nav_msgs/OccupancyGrid`, view in RViz.
+**Robot:** **+ 2D lidar.** Use a world with walls and a few rooms.
 
-## Experiments
-- Map using ground-truth poses vs your step 07 filter vs raw odometry: see how drift ruins a map (this is the motivation for SLAM).
-- Resolution and log-odds parameter effects.
+## Do
+
+1. Finish sheet 7 (grid maps) in Octave with the course laser data.
+2. Add the lidar to the URDF.
+3. Write a node: `/scan` and a pose in, `nav_msgs/OccupancyGrid` out.
+4. Make three maps of the same drive, using the true pose, your step 07 filter and the noisy odometry.
 
 ## Done when
-- [ ] CSAIL map reproduced
-- [ ] Three Gazebo maps (GT / filter / odom) side by side
+
+- [ ] My map of the room is readable in RViz
+- [ ] I can explain why the three maps differ
 
 [← Back to the checklist](../README.md)

@@ -1,20 +1,15 @@
-# Build: Geometry toolkit (`robolab/geometry.py`)
+# Build: Where is my robot?
 
-**Theory:** L2 homogeneous coordinates (`slam02`). **Builds on:** — **Feeds into:** everything.
+**ROS?** Yes, from day one.
 
-Start the shared Python package. Every later project imports from it, so test it well.
+**Robot:** a basic robot with two wheels and no sensors.
 
-## Build
-- `robolab/` package (with `pyproject.toml` or just `__init__.py`) + `tests/` using `pytest`.
-- `normalize_angle(a)` → (-π, π]
-- `v2t([x,y,θ])` → 3×3 homogeneous matrix, `t2v(T)` → back
-- `compose(a, b)` (a ⊕ b) and `inverse(a)` for 2D poses; `relative(a, b)` = a⁻¹ ⊕ b
-- `transform_points(T, pts)` for an N×2 array
-- Plot helpers: `draw_robot(ax, pose)`, `draw_cov_ellipse(ax, mean, cov, p=0.95)` (port the idea of `tools/drawprobellipse.m`)
+**👉 Follow [project01.md](project01.md), step by step.**
 
 ## Done when
-- [ ] `t2v(v2t(p)) == p` and `compose(p, inverse(p)) == 0` pass for random poses
-- [ ] Angle normalization tested at ±π boundaries
-- [ ] A plot showing a robot + 95 % ellipse for a given covariance
+
+- [ ] `4 passed` for the sheet 1 answers in Python
+- [ ] My own pose matches the true pose after a square
+- [ ] My red box position matches `tf2`
 
 [← Back to the checklist](../README.md)

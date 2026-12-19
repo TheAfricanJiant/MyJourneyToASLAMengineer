@@ -14,14 +14,14 @@ Handle nonlinear models without Jacobians.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 05](2_solutions/solutions05.md)**: questions, drawings and answers.
 
 - [ ] Compute the sigma points and weights by hand for a 1D Gaussian
 - [ ] Explain why angles need `atan2` to be averaged
 
 ## 3. Code
 
-Work in the two folders inside `3_code/`.
+Work in the two folders inside `3_code/`. Help: [the code, with line numbers](2_solutions/solutions05.md#sheet-5-the-unscented-transform).
 
 - [ ] Sheet 5: `compute_sigma_points.m`, `recover_gaussian.m`
 - [ ] Sheet 6: `prediction_step.m`, `correction_step.m`
@@ -35,8 +35,13 @@ Run it from the main folder:
 
 ## 4. Build
 
-- [ ] UKF in Python, compared with my EKF
-- [ ] Follow the [project brief](4_project/README.md)
+![EKF and unscented transform against the truth](4_project/images/unscented.png)
+
+**🤖 Project guide: [project05.md](4_project/project05.md)** · [finished version](4_project/ws05_solution/src/my_robot)
+
+- [ ] Write `unscented.py` and `ukf.py`, and pass the tests (steps 1 to 3)
+- [ ] See the UKF beat the EKF on one uncertain landmark (step 4)
+- [ ] Compare both on the same recording (step 5)
 
 ## Done when
 

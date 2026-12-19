@@ -1,15 +1,19 @@
-# Build: FastSLAM (landmarks, then grids)
+# Build: FastSLAM on my robot
 
-**Theory:** L12 (`slam12`), L13 grid-based FastSLAM (`slam13`), PR ch. 13. Sheet 8 (`fastslam_framework`).
-**Builds on:** step 04 (per-landmark EKF), step 09 (particle filter), step 08 (grids). **Feeds into:** step 13 (comparison baseline).
+**ROS?** Yes, after the Octave sheet.
 
-## Build
-- FastSLAM 1.0 in Python: each particle has a pose + small 2×2 EKF per landmark.
-- Run on the same course data as step 04 and compare with your EKF SLAM.
-- Stretch: grid-based FastSLAM (the idea behind gmapping) on Gazebo laser data.
+**Robot:** **Same robot as step 04**, with the pillars and the landmark sensor.
+
+## Do
+
+1. Finish sheet 8 in Octave.
+2. Port it to `my_robot`: each particle has a pose and one small EKF per pillar.
+3. Play the step 04 rosbag through it and compare with your EKF SLAM.
+4. Optional: the same idea with lidar and grid maps.
 
 ## Done when
-- [ ] Sheet 8 plots, then the Python port
-- [ ] EKF SLAM vs FastSLAM: accuracy & runtime vs number of landmarks (FastSLAM is O(M log N))
+
+- [ ] Both find the pillars
+- [ ] I have a table: error and time, with few and many pillars
 
 [← Back to the checklist](../README.md)

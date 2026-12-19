@@ -32,7 +32,7 @@ cd 10_fastslam/3_code/octave && octave --no-gui fastslam.m
 
 ## 4. Build
 
-- [ ] FastSLAM in Python, compared with my EKF SLAM
+- [ ] FastSLAM vs my EKF SLAM on the same rosbag
 - [ ] Follow the [project brief](4_project/README.md)
 
 ## Done when

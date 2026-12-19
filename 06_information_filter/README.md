@@ -14,15 +14,20 @@ See the Kalman filter from its other side, and compare the whole family.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 06](2_solutions/solutions06.md)**: questions, drawings and answers.
 
 - [ ] Convert a small Gaussian (μ, Σ) to (ξ, Ω) and back
+- [ ] Why correcting is just adding
 - [ ] Make a one-page table: KF, EKF, UKF, EIF, SEIF
 
 ## 4. Build
 
-- [ ] Information filter in Python, checked against my EKF
-- [ ] Follow the [project brief](4_project/README.md)
+![Covariance and information matrix of SLAM](4_project/images/matrices.png)
+
+**🤖 Project guide: [project06.md](4_project/project06.md)** · [finished version](4_project/ws06_solution/src/my_robot)
+
+- [ ] Write `eif.py` and pass the tests (steps 1 and 2)
+- [ ] Run the whole family on one recording (step 3)
 
 ## Done when
 

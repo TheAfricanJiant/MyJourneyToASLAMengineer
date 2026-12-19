@@ -2,7 +2,7 @@
 
 Join every step into one ROS 2 SLAM system.
 
-[← 12](../12_graph_slam/README.md) · [🗺 Roadmap](../README.md)
+[← 12](../12_graph_slam/README.md) · [🗺 Roadmap](../README.md) · [14 →](../14_capstone_my_slam/README.md)
 
 ## 1. Study
 
@@ -20,7 +20,7 @@ Put your photos in `2_solutions/`.
 
 ## 4. Build
 
-- [ ] My SLAM vs `slam_toolbox`, then on a [real robot](../hardware/README.md)
+- [ ] My SLAM vs `slam_toolbox` in Gazebo
 - [ ] Follow the [project brief](4_project/README.md)
 
 ## Done when

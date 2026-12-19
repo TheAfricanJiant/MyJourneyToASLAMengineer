@@ -1,28 +1,20 @@
-# Build: ⭐ Capstone: my own 2D SLAM + localization stack on ROS 2
+# Build: ⭐ My own SLAM
 
-**Theory:** L18 robust methods (`slam18`, `olson13ijrr.pdf`), L20 front-ends (`slam20`) + everything before.
-**Builds on:** step 07 (odometry fusion + harness), step 08 (grids), step 09 (MCL), step 11 (calibration), step 12 (backend).
+**ROS?** Yes. Everything comes together.
 
-## The system
-```
-wheel odom + IMU ──► my EKF/UKF (step 07) ──► odom → base_link
-laser scans ──► front-end: scan matching (ICP) + loop-closure detection (L20)
-                       └──► pose graph ──► robust backend (step 12 + L18 kernels) ──► map → odom
-optimized poses + scans ──► occupancy grid (step 08) ──► saved map ──► my MCL (step 09) for relocalization
-```
+**Robot:** **The complete robot:** noisy odometry, IMU and lidar.
 
-## Build
-- ICP scan matcher (point-to-point, then point-to-line) for odometry edges.
-- Loop closure candidates by distance + scan-matching verification.
-- Robust kernels (Huber / Cauchy / max-mixtures) so false loop closures don't wreck the map.
-- ROS 2 nodes + one launch file; Gazebo world with loops.
+## Do
 
-## Benchmark (step 07 harness)
-vs `slam_toolbox` (mapping) and `nav2_amcl` (localization): trajectory APE/RPE, map quality
-(compare to the Gazebo world), CPU, behaviour with injected false loop closures.
+1. Match each laser scan to the previous one (ICP).
+2. Detect when the robot returns to a known place. This replaces the faked loop links from step 12.
+3. Optimize the graph, and make it survive a wrong loop link (lecture 18).
+4. Build the final map with step 08, and start everything from one launch file.
+5. Play the same rosbag through `slam_toolbox` (already installed).
 
-## Stretch
-- Port the hot paths to C++ (`rclcpp`) and compare speed.
-- Run it on real hardware.
+## Done when
+
+- [ ] It maps a world with a loop
+- [ ] I have a table and two maps side by side: mine vs `slam_toolbox`
 
 [← Back to the checklist](../README.md)

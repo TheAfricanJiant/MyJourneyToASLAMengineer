@@ -32,7 +32,7 @@ cd 08_grid_maps/3_code/octave && octave --no-gui gridmap.m
 
 ## 4. Build
 
-- [ ] Build a map of a Gazebo world
+- [ ] Add a lidar and map a room
 - [ ] Follow the [project brief](4_project/README.md)
 
 ## Done when

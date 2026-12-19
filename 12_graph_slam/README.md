@@ -36,7 +36,7 @@ cd 12_graph_slam/3_code/octave && octave --no-gui lsSLAM.m
 
 ## 4. Build
 
-- [ ] My own graph optimizer in Python
+- [ ] My own graph optimizer, then close a loop with my robot
 - [ ] Follow the [project brief](4_project/README.md)
 
 ## Done when

@@ -1,7 +1,7 @@
 # 00 — First pass: Bayes filter, motion & sensor models (May 2026)
 
 My first pass through lecture 3 of the course (Bayes filter, odometry motion model, beam-endpoint sensor model),
-written with an "implementation first, skip the math" mindset. Kept as-is for the record.
+written with an "implementation first, skip the math" mindset. **Continued in [project 02](../4_project/project02.md)**, with ROS 2 and correct noise.
 
 ## Review notes (Dec 2026, when restarting with theory)
 
@@ -10,11 +10,11 @@ written with an "implementation first, skip the math" mindset. Kept as-is for th
 | `1_*`, `2_*`, `3_observation_model_correction_step.py` | ✅ Correct discrete (grid) Bayes filter: prediction = motion-model convolution, correction = likelihood × belief, normalized | [step 02](../../02_bayes_filter/README.md) |
 | `4_*`, `5_*` | ✅ Correct odometry motion model formulas. Samples **one** noisy trajectory; the true belief is the cloud of many samples (the "banana") | [step 02](../../02_bayes_filter/README.md) |
 | `map.py`, `6_*` | ✅ Likelihood field / beam-endpoint model: the sensor model used later by MCL | [step 09](../../09_particle_filter/README.md) |
-| `7_dead_reckoning_heuristic_belief.py` (was `7_full_Bayes_filter_kalman_filter.py`) | ❌ **Not a Kalman filter.** Uncertainty is hand-tuned (`sigma += 0.33`, `sigma *= 0.87 + 0.13*lik`), the sensor never corrects the *mean*, there's no Kalman gain and no x-y-θ covariance. It is dead reckoning with a drawn Gaussian. | Rebuilt properly in [step 03](../../03_kalman_filter_ekf/README.md) |
+| `7_dead_reckoning_heuristic_belief.py` (was `7_full_Bayes_filter_kalman_filter.py`) | ❌ **Not a Kalman filter.** Uncertainty is hand-tuned (`sigma += 0.33`, `sigma *= 0.87 + 0.13*lik`), the sensor never corrects the *mean*, there's no Kalman gain and no x-y-θ covariance. It is dead reckoning with a drawn Gaussian. | Noise fixed in [project 02](../4_project/project02.md), real Kalman filter in [step 03](../../03_kalman_filter_ekf/README.md) |
 
 Lesson learned: the math *is* the engineering. It tells you exactly how much to trust each source.
 
-Run scripts from this folder: `cd 02_bayes_filter/first_pass && python3 3_observation_model_correction_step.py`
+Run scripts from this folder: `cd 02_bayes_filter/3_code && python3 3_observation_model_correction_step.py`
 
 ---
 

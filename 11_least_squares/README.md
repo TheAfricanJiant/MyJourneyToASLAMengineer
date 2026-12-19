@@ -33,7 +33,7 @@ cd 11_least_squares/3_code/octave && octave --no-gui LSCalibrateOdometry.m
 
 ## 4. Build
 
-- [ ] Calibrate my simulated robot's odometry
+- [ ] Calibrate my robot's wheels
 - [ ] Follow the [project brief](4_project/README.md)
 
 ## Done when

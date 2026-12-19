@@ -13,16 +13,23 @@ Build a real Kalman filter, then see it work on Gazebo data.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 03](2_solutions/solutions03.md)**: questions, drawings and answers.
 
 - [ ] Sheet 3, exercise 1: every EKF symbol, its meaning and its size
 - [ ] Sheet 3, exercise 2(a): Jacobian of the motion
 - [ ] Sheet 3, exercise 2(b): Jacobian of the sensor
+- [ ] What the Kalman gain does, with numbers
 
 ## 4. Build
 
-- [ ] EKF localization in Python, then [run it on Gazebo data](4_project/gazebo_bags.md)
-- [ ] Follow the [project brief](4_project/README.md)
+![My robot among the pillars](4_project/images/robot.png)
+
+**🤖 Project guide: [project03.md](4_project/project03.md)** · [finished version](4_project/ws03_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `models.py` and `ekf.py`, and pass the tests (steps 2 and 3)
+- [ ] Drive, and compare the EKF with the odometry (step 4)
+- [ ] Keep the recording `run1` for steps 05 and 06
 
 ## Done when
 

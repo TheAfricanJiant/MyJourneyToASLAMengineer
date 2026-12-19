@@ -11,9 +11,11 @@ __pycache__/
 *.egg-info/
 
 # ROS 2 build output
-ros2_ws/build/
-ros2_ws/install/
-ros2_ws/log/
+**/ws*/build/
+**/ws*/install/
+**/ws*/log/
+**/ws*/*.png
+**/ws*/run*/
 
 # Large recordings (keep bags local; commit results/plots instead)
 *.db3
