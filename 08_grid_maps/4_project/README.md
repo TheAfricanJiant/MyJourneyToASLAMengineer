@@ -1,19 +1,15 @@
-# Build: Map a room
+# Build: Map the house
 
-**ROS?** Yes, after the Octave sheet.
+**ROS?** Yes.
 
-**Robot:** **+ 2D lidar.** Use a world with walls and a few rooms.
+**Robot:** **+ lidar**, in a small house.
 
-## Do
-
-1. Finish sheet 7 (grid maps) in Octave with the course laser data.
-2. Add the lidar to the URDF.
-3. Write a node: `/scan` and a pose in, `nav_msgs/OccupancyGrid` out.
-4. Make three maps of the same drive, using the true pose, your step 07 filter and the noisy odometry.
+**👉 Follow [project08.md](project08.md), step by step.**
 
 ## Done when
 
-- [ ] My map of the room is readable in RViz
+- [ ] `11 passed`
+- [ ] My map of the house is readable in RViz
 - [ ] I can explain why the three maps differ
 
 [← Back to the checklist](../README.md)

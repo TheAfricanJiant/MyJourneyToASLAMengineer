@@ -1,19 +1,14 @@
 # Build: FastSLAM on my robot
 
-**ROS?** Yes, after the Octave sheet.
+**ROS?** Yes, with the recording of step 03.
 
-**Robot:** **Same robot as step 04**, with the pillars and the landmark sensor.
+**Robot:** **Same robot as step 04**, with the pillars.
 
-## Do
-
-1. Finish sheet 8 in Octave.
-2. Port it to `my_robot`: each particle has a pose and one small EKF per pillar.
-3. Play the step 04 rosbag through it and compare with your EKF SLAM.
-4. Optional: the same idea with lidar and grid maps.
+**👉 Follow [project10.md](project10.md), step by step.**
 
 ## Done when
 
-- [ ] Both find the pillars
+- [ ] `22 passed`
 - [ ] I have a table: error and time, with few and many pillars
 
 [← Back to the checklist](../README.md)

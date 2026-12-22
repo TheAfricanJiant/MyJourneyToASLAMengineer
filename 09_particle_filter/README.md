@@ -12,7 +12,7 @@ Localize on a map, even when the start is unknown.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 09](2_solutions/solutions09.md)**: questions, drawings and answers.
 
 - [ ] Sheet 7: particle filter vs EKF
 - [ ] Sheet 7: advantages of low-variance resampling
@@ -20,7 +20,7 @@ Put your photos in `2_solutions/`.
 
 ## 3. Code
 
-Work in `3_code/octave/`.
+Work in `3_code/octave/`. **The code, with file and line: [Solutions 09](2_solutions/solutions09.md#sheet-7-the-code).**
 
 - [ ] Fill in `prediction_step.m`
 - [ ] Fill in `resample.m`
@@ -34,8 +34,15 @@ Run it from the main folder:
 
 ## 4. Build
 
-- [ ] My localization vs Nav2 AMCL
-- [ ] Follow the [project brief](4_project/README.md)
+![Particles find the robot](4_project/images/localize.png)
+
+**🤖 Project guide: [project09.md](4_project/project09.md)** · [finished version](4_project/ws09_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `particle_filter.py` and pass the tests (step 2)
+- [ ] Find the robot from an unknown start (step 3)
+- [ ] Watch the particles in RViz (step 4)
+- [ ] Compare with AMCL (step 5)
 
 ## Done when
 

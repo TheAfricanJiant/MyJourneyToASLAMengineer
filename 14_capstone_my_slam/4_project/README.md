@@ -1,19 +1,14 @@
-# Build: ⭐ My SLAM on a known project
+# Build: ⭐ My SLAM in a real building
 
-**ROS?** Yes, by playing the data as `/scan`. No Gazebo.
+**ROS?** Yes, with recorded data. No Gazebo.
 
-**Robot:** **None.** Use real data recorded by someone else's robot.
+**Robot:** **None.** Real data from someone else's robot.
 
-## Do
-
-1. Start with the MIT CSAIL laser log. You already have it in `08_grid_maps/3_code/data/`.
-2. Write a small node that plays it as `/scan`.
-3. Run your step 13 SLAM on it, without changing the code for this data.
-4. Run `slam_toolbox` on the same data and compare both with the known map in `08_grid_maps/3_code/`.
-5. Then try it on a [real robot](../../hardware/README.md).
+**👉 Follow [project14.md](project14.md), step by step.**
 
 ## Done when
 
+- [ ] `25 passed`
 - [ ] My SLAM makes a recognizable map of a real building
 - [ ] I wrote down what broke, and how I fixed it
 

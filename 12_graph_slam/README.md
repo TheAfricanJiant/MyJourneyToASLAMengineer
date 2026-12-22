@@ -15,7 +15,7 @@ Build the method modern SLAM systems use.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 12](2_solutions/solutions12.md)**: questions, drawings and answers.
 
 - [ ] Derive the pose-pose Jacobians (sheet 10 hint)
 - [ ] Derive the pose-landmark Jacobians
@@ -23,7 +23,7 @@ Put your photos in `2_solutions/`.
 
 ## 3. Code
 
-Work in `3_code/octave/`.
+Work in `3_code/octave/`. **The code, with file and line: [Solutions 12](2_solutions/solutions12.md#sheet-10-the-code).**
 
 - [ ] Task 1: `compute_global_error.m` and the two `linearize_..._constraint.m` files
 - [ ] Task 2: `linearize_and_solve.m`, `lsSLAM.m`
@@ -36,8 +36,14 @@ cd 12_graph_slam/3_code/octave && octave --no-gui lsSLAM.m
 
 ## 4. Build
 
-- [ ] My own graph optimizer, then close a loop with my robot
-- [ ] Follow the [project brief](4_project/README.md)
+![My drive before and after closing the loops](4_project/images/close_loop.png)
+
+**🤖 Project guide: [project12.md](4_project/project12.md)** · [finished version](4_project/ws12_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `pose_graph.py` and pass the tests (step 2)
+- [ ] Run it on the course data (step 3)
+- [ ] Close the loops in my own drive (step 4)
 
 ## Done when
 

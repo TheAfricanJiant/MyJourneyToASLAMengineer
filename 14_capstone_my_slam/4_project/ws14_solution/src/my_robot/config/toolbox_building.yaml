@@ -1,0 +1,19 @@
+# slam_toolbox, for the MIT building. Only the range and the cell size are different
+slam_toolbox:
+  ros__parameters:
+    mode: mapping
+    odom_frame: odom                 # from my filter of step 07
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    resolution: 0.1
+    min_laser_range: 0.12
+    max_laser_range: 15.0
+    minimum_travel_distance: 0.5     # like STEP in my_slam.py
+    minimum_travel_heading: 0.5
+    minimum_time_interval: 0.0
+    map_update_interval: 2.0
+    transform_publish_period: 0.02
+    do_loop_closing: true
+    use_scan_matching: true
+    solver_plugin: solver_plugins::CeresSolver

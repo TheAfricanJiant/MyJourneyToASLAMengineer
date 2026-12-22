@@ -14,14 +14,14 @@ Find the best answer from many noisy measurements.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 11](2_solutions/solutions11.md)**: questions, drawings and answers.
 
 - [ ] Derive the normal equations H·Δx = −b
 - [ ] Do one Gauss-Newton step by hand on a 1D problem
 
 ## 3. Code
 
-Work in `3_code/octave/`.
+Work in `3_code/octave/`. **The code, with file and line: [Solutions 11](2_solutions/solutions11.md#sheet-9-the-code).**
 
 - [ ] Fill in `ls_calibrate_odometry.m`, `apply_odometry_correction.m`, `compute_trajectory.m`
 
@@ -33,8 +33,13 @@ cd 11_least_squares/3_code/octave && octave --no-gui LSCalibrateOdometry.m
 
 ## 4. Build
 
-- [ ] Calibrate my robot's wheels
-- [ ] Follow the [project brief](4_project/README.md)
+![Path before and after the calibration](4_project/images/calibrate.png)
+
+**🤖 Project guide: [project11.md](4_project/project11.md)** · [finished version](4_project/ws11_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `least_squares.py` (step 2) and `wheels.py` (step 3), and pass the tests
+- [ ] Calibrate the wheels (step 4)
 
 ## Done when
 

@@ -6,8 +6,14 @@ Prove my SLAM works on real data that other people have used.
 
 ## 4. Build
 
-- [ ] Run my SLAM on the MIT CSAIL building data
-- [ ] Follow the [project brief](4_project/README.md)
+![Four maps of the MIT building](4_project/images/building.png)
+
+**🤖 Project guide: [project14.md](4_project/project14.md)** · [finished version](4_project/ws14_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `carmen_to_bag.py` and pass the tests (step 2)
+- [ ] Make the recording (step 3)
+- [ ] My SLAM vs `slam_toolbox` (step 4)
 
 ## Done when
 

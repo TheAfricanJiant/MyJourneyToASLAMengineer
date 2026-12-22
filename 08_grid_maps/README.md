@@ -12,14 +12,14 @@ Turn laser scans into a map.
 
 ## 2. Solve by hand
 
-Put your photos in `2_solutions/`.
+**📖 [Solutions 08](2_solutions/solutions08.md)**: questions, drawings and answers.
 
 - [ ] Derive the log-odds update
 - [ ] Update three cells by hand for one laser beam
 
 ## 3. Code
 
-Work in `3_code/octave/`.
+Work in `3_code/octave/`. **The code, with file and line: [Solutions 08](2_solutions/solutions08.md#sheet-7-the-code).**
 
 - [ ] Fill in `prob_to_log_odds.m`, `log_odds_to_prob.m`
 - [ ] Fill in `world_to_map_coordinates.m`, `inv_sensor_model.m`
@@ -32,8 +32,15 @@ cd 08_grid_maps/3_code/octave && octave --no-gui gridmap.m
 
 ## 4. Build
 
-- [ ] Add a lidar and map a room
-- [ ] Follow the [project brief](4_project/README.md)
+![My robot maps a house](4_project/images/three_maps.png)
+
+**🤖 Project guide: [project08.md](4_project/project08.md)** · [finished version](4_project/ws08_solution/src/my_robot)
+
+- [ ] Copy the robot (step 1)
+- [ ] Write `grid_map.py` and pass the tests (step 2)
+- [ ] Drive, and watch the map grow in RViz (step 3)
+- [ ] Make three maps of the same drive (step 4)
+- [ ] Keep the recording `drive1` for steps 09, 11, 12 and 13
 
 ## Done when
 

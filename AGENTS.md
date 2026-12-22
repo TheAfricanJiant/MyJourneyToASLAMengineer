@@ -19,6 +19,8 @@ Self-study of Stachniss's Robot Mapping course, ending in the student's own ROS 
 - `02_bayes_filter/3_code/` is the student's May 2026 first pass (Python). Scripts 1 to 6 are correct; script 7's noise was guessed. Later steps build on it.
 - Perfect Gazebo data gets known noise from a small node (`/odom` → `/odom_noisy`), so filters can be tested.
 - Steps 03 to 06 share one recording, `run1` (a local copy is in `ws03_solution/run1`, gitignored). Steps 03 to 06 add files to the same package; step 07 is a trimmed package with IMU, `robot_localization` and the TurtleBot3.
+- Steps 09, 11, 12 and 13 share one house recording, `drive1` (local copy in `08_grid_maps/4_project/ws08_solution/drive1`, gitignored, made with `slip 0.1`). Step 10 uses `run1`. Step 13 also drives the Leo Rover (`robot:=leo`, needs `ros-jazzy-leo-description`). Step 14 turns the CSAIL log into a recording with added odometry drift.
+- The house must not look the same from two places, or the particle filter can't work. Its walls are in `house.py` and `worlds/house.sdf` (steps 08 to 14): change both, in every step.
 - Run one Gazebo at a time when measuring: an overloaded computer loses messages and changes the results.
 - `hardware/` real robots
 - Untouched course originals (read-only backup): `../study_Kalman/course_robot_mapping_ws13/`

@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!-- Basic differential drive robot: a box, two wheels and a ball at the back.
+     Sizes in metres, masses in kg. x is forward, y is left. -->
+<robot name="my_robot" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- pose_tracker.py needs these two numbers -->
+  <xacro:property name="wheel_radius" value="0.05"/>
+  <xacro:property name="wheel_separation" value="0.28"/>
+
+  <!-- On the ground, between the wheels: the pose (x, y, theta) is the pose of this frame -->
+  <link name="base_footprint"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="-0.05 0 0.03"/>
+      <geometry><box size="0.30 0.24 0.10"/></geometry>
+      <material name="blue"><color rgba="0.15 0.39 0.80 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.05 0 0.03"/>
+      <geometry><box size="0.30 0.24 0.10"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.05 0 0.03"/>
+      <mass value="3.0"/>
+      <inertia ixx="0.0169" iyy="0.0250" izz="0.0369" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="0.03"/></geometry>
+        <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+      </visual>
+      <!-- A sphere touches the ground in one point, exactly at the wheel centre -->
+      <collision><geometry><sphere radius="${wheel_radius}"/></geometry></collision>
+      <inertial>
+        <mass value="0.2"/>
+        <inertia ixx="0.00014" iyy="0.00025" izz="0.00014" ixy="0" ixz="0" iyz="0"/>
+      </inertial>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${wheel_separation/2}"/>
+  <xacro:wheel side="right" y="${-wheel_separation/2}"/>
+
+    <!-- Ball that holds up the back and slides freely -->
+  <link name="caster">
+    <visual><geometry><sphere radius="0.015"/></geometry></visual>
+    <collision><geometry><sphere radius="0.015"/></geometry></collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000005" iyy="0.000005" izz="0.000005" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster"/>
+    <origin xyz="-0.17 0 -0.035"/>
+  </joint>
+
+  <gazebo reference="caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+  <gazebo>
+    <!-- Turns the wheels from /cmd_vel, and publishes /odom -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_separation}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+    <!-- Publishes the wheel angles -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+    <!-- The true pose, only to check our work -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>ground_truth</odom_topic>
+      <tf_topic>ground_truth_tf</tf_topic>
+    </plugin>
+  </gazebo>
+</robot>

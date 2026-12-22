@@ -29,3 +29,11 @@ rosbag2_*/
 .vscode/
 .idea/
 .DS_Store
+**/ws*/drive*/
+**/ws*/leo*/
+# Results that a project writes again
+**/ws*/mat/
+**/ws*/*.csv
+**/ws*/toolbox.*
+**/ws*/my_*.pgm
+**/ws*/my_*.yaml
