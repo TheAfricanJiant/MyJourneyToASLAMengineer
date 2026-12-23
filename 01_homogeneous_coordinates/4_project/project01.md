@@ -11,7 +11,7 @@ The robot drives a square. My own matrices work out where it is, using only its 
 | Folder | What it is |
 |---|---|
 | [`ws01_solution/`](ws01_solution/src/my_robot) | The finished project, tested. Look here when stuck. |
-| [`ws01/`](ws01/src) | Mine. I build it here, step by step. |
+| `ws01/` | Mine. I make it and build it here, step by step. It is not on GitHub: everyone writes their own. |
 
 Both contain a package called `my_robot`. **Source only one of them in a terminal**, or ROS will mix them up.
 
@@ -31,6 +31,7 @@ The robot, world and launch files are ROS setup, not lecture 2, so copy them. Th
 
 ```bash
 cd ~/Documents/MyJourneyToASLAMengineer/01_homogeneous_coordinates/4_project
+mkdir -p ws01/src
 cp -r ws01_solution/src/my_robot ws01/src/
 rm ws01/src/my_robot/my_robot/geometry.py ws01/src/my_robot/my_robot/pose_tracker.py
 ```
@@ -150,9 +151,11 @@ source /opt/ros/jazzy/setup.bash && source install/setup.bash
 | 2 | `ros2 run my_robot pose_tracker` |
 | 3 | `ros2 run my_robot drive_square` |
 
-Start terminal 2 before 3. When the square is finished (about 30 seconds), press **Ctrl+C** in terminal 2. It saves `path.png`.
+Start terminal 2 before 3. A plot window opens and draws both paths live while the robot drives. When the square is finished (about 30 seconds), press **Ctrl+C** in terminal 2. It saves `path.png`.
 
 ## Result
+
+![The robot drives the square, and my matrices follow it live](images/square.gif)
 
 | After one square | x | y | θ |
 |---|---|---|---|

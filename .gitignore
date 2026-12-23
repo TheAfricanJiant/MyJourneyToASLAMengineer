@@ -37,3 +37,31 @@ rosbag2_*/
 **/ws*/toolbox.*
 **/ws*/my_*.pgm
 **/ws*/my_*.yaml
+
+# Steps not finished yet stay on this computer. Delete a line when that step is done.
+/02_bayes_filter/
+/03_kalman_filter_ekf/
+/04_ekf_slam/
+/05_unscented_kf/
+/06_information_filter/
+/07_ros2_my_filter_vs_robot_localization/
+/08_grid_maps/
+/09_particle_filter/
+/10_fastslam/
+/11_least_squares/
+/12_graph_slam/
+/13_capstone_my_slam/
+/14_capstone_my_slam/
+/15_cpp_ros2_node/
+/16_nav2_navigation/
+/17_3d_lidar_kiss_icp/
+/18_factor_graphs_gtsam/
+/19_visual_slam_orbslam3/
+/20_learned_slam/
+/21_gaussian_splatting_slam/
+/22_semantic_maps/
+/23_robot_learning_lerobot/
+
+# My own workspaces (wsNN/): whoever clones this writes the code themselves.
+# The finished version, wsNN_solution/, stays on GitHub.
+/*/4_project/ws[0-9][0-9]/

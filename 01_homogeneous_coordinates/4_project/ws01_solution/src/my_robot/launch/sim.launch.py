@@ -1,4 +1,5 @@
 """Start Gazebo with the robot and the red box. Add gui:=false for no window."""
+# world:=<file> picks another world (misc/film01.sh uses one with a camera)
 import os
 
 from ament_index_python.packages import get_package_share_directory
@@ -20,9 +21,10 @@ def generate_launch_description():
 
     return LaunchDescription([
         DeclareLaunchArgument('gui', default_value='true', choices=['true', 'false']),
+        DeclareLaunchArgument('world', default_value=world),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(gz_launch),
-            launch_arguments={'gz_args': [no_window, '-r ', world], 'on_exit_shutdown': 'true'}.items()),
+            launch_arguments={'gz_args': [no_window, '-r ', LaunchConfiguration('world')], 'on_exit_shutdown': 'true'}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[sim_time, {'robot_description': ParameterValue(urdf, value_type=str)}]),
         Node(package='ros_gz_sim', executable='create',

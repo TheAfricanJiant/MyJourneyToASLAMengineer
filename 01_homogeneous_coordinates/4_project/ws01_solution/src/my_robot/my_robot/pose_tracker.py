@@ -1,4 +1,6 @@
 """Work out the robot's pose from its wheels, using only our own matrices."""
+import os
+
 import matplotlib
 import numpy as np
 import rclpy
@@ -10,12 +12,37 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 from my_robot.geometry import inverse, t2v, v2t
 
-matplotlib.use('Agg')  # draw to a file, no window
+LIVE = bool(os.environ.get('DISPLAY'))      # a screen: show the plot live
+matplotlib.use('TkAgg' if LIVE else 'Agg')  # no screen: only save path.png
 import matplotlib.pyplot as plt  # noqa: E402
 
 WHEEL_RADIUS = 0.05      # same numbers as in the URDF
 WHEEL_SEPARATION = 0.28
 RED_BOX = np.array([2.0, 1.0, 1.0])  # (x, y) in the world, plus the extra 1
+
+
+def make_plot(ax):
+    """Empty plot: the red box, and one line for each path. Used live and for path.png."""
+    true_line, = ax.plot([], [], color='0.7', linewidth=7, label='true path (Gazebo)')
+    my_line, = ax.plot([], [], color='tab:blue', linewidth=2, label='my matrices')
+    robot, = ax.plot([], [], 'o', color='tab:blue', markersize=9)
+    ax.plot(*RED_BOX[:2], 's', color='tab:red', markersize=14, label='red box')
+    ax.set(xlabel='x [m]', ylabel='y [m]', title='Pose from my own wheel odometry',
+           xlim=(-0.4, 2.4), ylim=(-0.5, 1.5))
+    ax.set_aspect('equal')
+    ax.grid(alpha=0.3)
+    ax.legend(loc='upper left')
+    return true_line, my_line, robot
+
+
+def show_paths(lines, my_path, true_path):
+    """Move the lines to the newest paths. Cheap, so no wheel message is missed."""
+    true_line, my_line, robot = lines
+    if true_path:
+        true_line.set_data(*np.array(true_path).T)
+    if my_path:
+        my_line.set_data(*np.array(my_path).T)
+        robot.set_data([my_path[-1][0]], [my_path[-1][1]])
 
 
 class PoseTracker(Node):
@@ -27,9 +54,19 @@ class PoseTracker(Node):
         self.my_path, self.true_path = [], []
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
-        self.create_subscription(JointState, 'joint_states', self.on_wheels, 10)
+        self.create_subscription(JointState, 'joint_states', self.on_wheels, 100)
         self.create_subscription(Odometry, 'ground_truth', self.on_truth, 10)
         self.create_timer(1.0, self.report)
+        if LIVE:
+            self.fig, ax = plt.subplots(figsize=(7, 5))
+            self.lines = make_plot(ax)
+            plt.show(block=False)
+            self.create_timer(0.2, self.update_plot)
+
+    def update_plot(self):
+        show_paths(self.lines, self.my_path, self.true_path)
+        self.fig.canvas.draw_idle()
+        self.fig.canvas.flush_events()
 
     def on_wheels(self, msg):
         angle = dict(zip(msg.name, msg.position))
@@ -70,13 +107,7 @@ class PoseTracker(Node):
         if not self.my_path:
             return
         fig, ax = plt.subplots(figsize=(7, 5))
-        ax.plot(*np.array(self.true_path).T, color='0.7', linewidth=7, label='true path (Gazebo)')
-        ax.plot(*np.array(self.my_path).T, color='tab:blue', linewidth=2, label='my matrices')
-        ax.plot(*RED_BOX[:2], 's', color='tab:red', markersize=14, label='red box')
-        ax.set(xlabel='x [m]', ylabel='y [m]', title='Pose from my own wheel odometry')
-        ax.axis('equal')
-        ax.grid(alpha=0.3)
-        ax.legend()
+        show_paths(make_plot(ax), self.my_path, self.true_path)
         fig.savefig('path.png', dpi=130, bbox_inches='tight')
         print('Saved path.png')
 

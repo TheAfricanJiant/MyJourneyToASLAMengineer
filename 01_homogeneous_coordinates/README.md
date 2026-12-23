@@ -46,7 +46,7 @@ cd 01_homogeneous_coordinates/3_code/octave && octave --no-gui main.m
 
 ## 4. Build
 
-![My robot](4_project/images/robot.png)
+![My robot drives a square; my matrices follow it live](4_project/images/square.gif)
 
 **🤖 Project guide: [project01.md](4_project/project01.md)** · [finished version](4_project/ws01_solution/src/my_robot)
 

@@ -22,6 +22,14 @@ Self-study of Stachniss's Robot Mapping course, ending in the student's own ROS 
 - Steps 09, 11, 12 and 13 share one house recording, `drive1` (local copy in `08_grid_maps/4_project/ws08_solution/drive1`, gitignored, made with `slip 0.1`). Step 10 uses `run1`. Step 13 also drives the Leo Rover (`robot:=leo`, needs `ros-jazzy-leo-description`). Step 14 turns the CSAIL log into a recording with added odometry drift.
 - The house must not look the same from two places, or the particle filter can't work. Its walls are in `house.py` and `worlds/house.sdf` (steps 08 to 14): change both, in every step.
 - Run one Gazebo at a time when measuring: an overloaded computer loses messages and changes the results.
+- Steps 15 to 23 come after the course: C++, Nav2, 3D, cameras, physical AI. Only Gazebo or public data: **no real robot in this repo** (it gets its own repo). For now each has only a README and a brief; write `solutionsNN.md` and `projectNN.md` when the student reaches it.
+- `roadmap.png` is drawn by `misc/make_roadmap.py`: change the step list or `DONE` there and run it.
+- **GitHub shows only finished steps.** Unfinished step folders are listed in `.gitignore` and are not linked from the main README. `wsNN/` (the student's own workspace) is always ignored. When the student finishes a step:
+  1. Delete its line in `.gitignore`.
+  2. Link it in the main README and mark it ✅ (and 👉 on the next step). Set `DONE` in `misc/make_roadmap.py` and redraw.
+  3. Add it under "My projects" (just above About): 2 to 3 lines of summary with numbers, and a GIF.
+  4. Make the GIF like `misc/film01.py` does: a camera in a copy of the world, record a bag, play it through the student's tracker, Gazebo picture and live plot side by side, compressed with ffmpeg (palette, 900 px wide, under about 1 MB).
+- Plots in the projects are live windows (`LIVE` in `pose_tracker.py`): move existing lines, don't redraw, so no sensor message is dropped.
 - `hardware/` real robots
 - Untouched course originals (read-only backup): `../study_Kalman/course_robot_mapping_ws13/`
 
