@@ -6,8 +6,8 @@ Robots with a ready URDF for ROS 2. Download at most 50 MB at a time.
 
 | Robot | What it is | Get it |
 |---|---|---|
-| **Leo Rover** ⭐ | Rover with four wheels. I use it in [step 13](../13_capstone_my_slam/README.md) | `sudo apt install ros-jazzy-leo-description` (5.8 MB) |
-| [TurtleBot3](https://github.com/ROBOTIS-GIT/turtlebot3) | The classic. I use it in [step 07](../07_ros2_my_filter_vs_robot_localization/README.md) | `sudo apt install ros-jazzy-turtlebot3-description` |
+| **Leo Rover** ⭐ | Rover with four wheels. I use it in step 13 | `sudo apt install ros-jazzy-leo-description` (5.8 MB) |
+| [TurtleBot3](https://github.com/ROBOTIS-GIT/turtlebot3) | The classic. I use it in step 07 | `sudo apt install ros-jazzy-turtlebot3-description` |
 | [TurtleBot4](https://github.com/turtlebot/turtlebot4) | The newer one | `sudo apt install ros-jazzy-turtlebot4-description` (5.5 MB) |
 | [Husarion Panther and Lynx](https://github.com/husarion/husarion_ugv_ros) | Big outdoor robots | `sudo apt install ros-jazzy-husarion-ugv-description` (1.4 MB) |
 | [ROSbot](https://github.com/husarion/rosbot_ros) | Small, with lidar and camera | `sudo apt install ros-jazzy-rosbot-description` (2.9 MB) |

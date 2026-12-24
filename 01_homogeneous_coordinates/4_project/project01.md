@@ -172,4 +172,4 @@ The red box from the robot: mine (1.99, 1.03), `tf2` (1.99, 1.03).
 2. After four moves and four turns the robot should be back at (0, 0). Why isn't it exactly there?
 3. My pose is slightly different from the true one, and the error only grows. How could the robot know how wrong it is?
 
-Question 3 is where the [Bayes filter](../../02_bayes_filter/README.md) starts.
+Question 3 is where the Bayes filter starts.

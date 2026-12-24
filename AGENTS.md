@@ -26,9 +26,10 @@ Self-study of Stachniss's Robot Mapping course, ending in the student's own ROS 
 - `roadmap.png` is drawn by `misc/make_roadmap.py`: change the step list or `DONE` there and run it.
 - **GitHub shows only finished steps.** Unfinished step folders are listed in `.gitignore` and are not linked from the main README. `wsNN/` (the student's own workspace) is always ignored. When the student finishes a step:
   1. Delete its line in `.gitignore`.
-  2. Link it in the main README and mark it ✅ (and 👉 on the next step). Set `DONE` in `misc/make_roadmap.py` and redraw.
+  2. Mark it ✅ in the main README (and 👉 on the next step). Set `DONE` in `misc/make_roadmap.py` and redraw.
   3. Add it under "My projects" (just above About): 2 to 3 lines of summary with numbers, and a GIF.
   4. Make the GIF like `misc/film01.py` does: a camera in a copy of the world, record a bag, play it through the student's tracker, Gazebo picture and live plot side by side, compressed with ffmpeg (palette, 900 px wide, under about 1 MB).
+- Links to unfinished steps stay in the .md files on disk. `misc/hide_unfinished.py` is a git clean filter (`.gitattributes`) that makes them plain text on GitHub. A new clone needs it once: `git config filter.unfinished.clean "python3 misc/hide_unfinished.py %f"`.
 - Plots in the projects are live windows (`LIVE` in `pose_tracker.py`): move existing lines, don't redraw, so no sensor message is dropped.
 - `hardware/` real robots
 - Untouched course originals (read-only backup): `../study_Kalman/course_robot_mapping_ws13/`
