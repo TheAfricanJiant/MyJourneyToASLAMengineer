@@ -1,0 +1,220 @@
+# Project 02 · Which door is this?
+
+The robot is somewhere in a corridor and doesn't know where. It finds out with noisy wheels, a bad door sensor and a Bayes filter.
+
+[← Back to the checklist](../README.md)
+
+![The robot in the corridor with three open doors](images/robot.png)
+
+## Continuing from my first pass
+
+In May I wrote a Bayes filter in plain Python: [my first pass](../3_code/README.md).
+
+| Scripts | Keep? |
+|---|---|
+| 1 to 3: predict and correct in 1D | ✅ Correct. This project continues from script 3 |
+| 4 and 5: odometry motion model | ✅ Correct formulas, but the noise has a fixed size |
+| 6: laser likelihood field | ✅ Correct. I need it in step 09 |
+| 7: "full Bayes filter" | ❌ The noise was a guess |
+
+**But previously I used a bad assumption for the noise.** Script 7 did this in every step:
+
+```python
+sigma += 0.33                  # uncertainty grows after prediction
+sigma *= (0.87 + 0.13 * lik)   # high match, more shrinkage
+```
+
+- It grows even when the robot **stands still**.
+- It is always a **circle**, but a small turning error moves the robot sideways, not forwards.
+- The sensor only changes the size. It never moves the estimate to the right place.
+
+![First pass noise against the motion model](images/banana.png)
+
+Red is my old assumption. Blue is 1000 robots with the noise from the lecture: no motion gives no noise, and driving gives the "banana".
+
+**Now:** noise that depends on the motion, a real predict and correct, and ROS 2.
+
+## Where do the measurements come from?
+
+A filter needs two inputs: motion `u` and a measurement `z`.
+
+| Where | Motion `u` | Measurement `z` |
+|---|---|---|
+| Sheet 1 (Octave) | `ODOMETRY` lines in `sensor_data.dat` | `SENSOR` lines in the same file: landmark id, distance, angle |
+| Project 01 | Wheel angles from Gazebo | **None.** I typed the red box position in |
+| My first pass | Made up inside the script | Made up inside the script |
+| **This project** | `/odom` from Gazebo, plus noise | **A distance sensor on the robot** |
+| Step 08 | | A full lidar |
+
+The sensor is the small red cube. It is a lidar that only looks to the left. A wall is 0.5 m away, and an open door is far away.
+
+Gazebo's wheels and sensor are almost perfect. Two small nodes make them as bad as real ones, so I know exactly how big the noise is:
+
+| Node | In → out | What it does |
+|---|---|---|
+| `noisy_odometry` | `/odom` → `/odom_noisy` | Adds the motion noise |
+| `door_sensor` | `/side_range` → `/door` | Says door or no door, with the **0.7 and 0.2 from sheet 2** |
+
+## How it uses lecture 3
+
+| Lecture or sheet 2 | In the project |
+|---|---|
+| Prior: I know nothing | Every place gets the same chance |
+| Predict: the robot paints | The robot drives |
+| Correct: the sensor says colored | The sensor says door |
+| Odometry model (slides 18 and 19) | `motion_model.py` |
+
+## Step 1. Copy the robot
+
+Copy everything, then delete the two files I write myself.
+
+```bash
+cd ~/Documents/MyJourneyToASLAMengineer/02_bayes_filter/4_project
+mkdir -p ws02/src
+cp -r ws02_solution/src/my_robot ws02/src/
+rm ws02/src/my_robot/my_robot/motion_model.py ws02/src/my_robot/my_robot/bayes.py
+```
+
+New since project 01: the sensor in [the URDF](ws02_solution/src/my_robot/urdf/my_robot.urdf.xacro), and [the map of the doors](ws02_solution/src/my_robot/my_robot/corridor.py).
+
+**Source only one workspace in a terminal.** Open new terminals if project 01 is still sourced.
+
+## Step 2. Write the motion noise
+
+Create `ws02/src/my_robot/my_robot/motion_model.py`:
+
+```python
+"""The odometry motion model (lecture 3, slides 18 and 19)."""
+import numpy as np
+
+from my_robot.geometry import normalize_angle, t2v, v2t
+
+# How much noise, compared to the motion:
+A_TURN_TURN = 0.1    # turning makes the turn uncertain
+A_TURN_DRIVE = 0.3   # driving makes the turn uncertain [rad per m]
+A_DRIVE_DRIVE = 0.2  # driving makes the distance uncertain
+A_DRIVE_TURN = 0.1   # turning makes the distance uncertain [m per rad]
+
+
+def get_motion(old, new):
+    """Two odometry poses -> (turn, drive, turn). Slide 18. For forward driving."""
+    dx, dy = new[0] - old[0], new[1] - old[1]
+    t = np.hypot(dx, dy)
+    r1 = normalize_angle(np.arctan2(dy, dx) - old[2]) if t > 0.01 else 0.0
+    r2 = normalize_angle(new[2] - old[2] - r1)
+    return r1, t, r2
+
+
+def noise_sizes(r1, t, r2):
+    """Sigma of each part. No motion gives no noise."""
+    sigma_r1 = A_TURN_TURN * abs(r1) + A_TURN_DRIVE * t
+    sigma_t = A_DRIVE_DRIVE * t + A_DRIVE_TURN * (abs(r1) + abs(r2))
+    sigma_r2 = A_TURN_TURN * abs(r2) + A_TURN_DRIVE * t
+    return sigma_r1, sigma_t, sigma_r2
+
+
+def sample_motion(pose, motion, rng):
+    """Move a pose by a motion with random noise added. Slide 19."""
+    r1, t, r2 = rng.normal(motion, noise_sizes(*motion))
+    return t2v(v2t(pose) @ v2t([0, 0, r1]) @ v2t([t, 0, 0]) @ v2t([0, 0, r2]))
+```
+
+- `get_motion` is exercise 2 of sheet 1, backwards: from two poses to turn, drive, turn.
+- `noise_sizes` replaces `sigma += 0.33`. Every part is multiplied by the motion.
+- `sample_motion` chains the same matrices as project 01, with noise added.
+
+## Step 3. Write the Bayes filter
+
+Create `ws02/src/my_robot/my_robot/bayes.py`. It is [script 3](../3_code/3_observation_model_correction_step.py) with one change: `correct` takes any likelihood, not only a bell curve.
+
+```python
+"""The Bayes filter: predict and correct (lecture 3, slide 10)."""
+import numpy as np
+
+
+def predict(belief, positions, moved, sigma):
+    """Motion: shift the belief and make it wider."""
+    new_belief = np.zeros(len(belief))
+    for x_prev, p in zip(positions, belief):
+        new_belief += p * np.exp(-0.5 * ((positions - (x_prev + moved)) / sigma) ** 2)
+    return new_belief / new_belief.sum()
+
+
+def correct(belief, likelihood):
+    """Sensor: multiply by how well each position explains the reading."""
+    new_belief = likelihood * belief
+    return new_belief / new_belief.sum()
+```
+
+Build and test:
+
+```bash
+cd ~/Documents/MyJourneyToASLAMengineer/02_bayes_filter/4_project/ws02
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+(cd src/my_robot && python3 -m pytest test)
+ros2 run my_robot banana
+```
+
+**Expect:** `8 passed`, and a `banana.png` like the one above. One of the tests is the painting robot: 0.0148.
+
+## Step 4. Find the robot
+
+Use three terminals. In each one, first run:
+
+```bash
+cd ~/Documents/MyJourneyToASLAMengineer/02_bayes_filter/4_project/ws02
+source /opt/ros/jazzy/setup.bash && source install/setup.bash
+```
+
+| Terminal | Run |
+|---|---|
+| 1 | `ros2 launch my_robot sim.launch.py` |
+| 2 | `ros2 run my_robot corridor_filter` |
+| 3 | `ros2 run my_robot drive_corridor` |
+
+Start terminal 2 before 3. A plot window opens and shows the belief live while the robot drives. After about 35 seconds the robot stops. Press **Ctrl+C** in terminal 2, and it saves `belief.png`.
+
+The filter is in [corridor_filter.py](ws02_solution/src/my_robot/my_robot/corridor_filter.py). These are the lines that matter:
+
+```python
+# Predict with the motion. Sigma can't be much smaller than a cell
+sigma = max(noise_sizes(*motion)[1], CELL / 2)
+self.belief = predict(self.belief, self.positions, motion[1], sigma)
+# Correct with the door sensor
+self.belief = correct(self.belief, likelihood(self.door, self.positions))
+```
+
+## Result
+
+![The robot drives the corridor; its belief is drawn right under it](images/corridor.gif)
+
+![The belief at five moments](images/belief.png)
+
+Blue is the belief, red is the true position, and grey shows the doors.
+
+| Moment | What the robot thinks |
+|---|---|
+| Start | I could be anywhere |
+| After door 1 | "I passed a door." Door 1 or door 3 fit best |
+| After door 2 | Two doors so close together: most likely doors 1 and 2 |
+| After 80 steps | One peak. Best guess 8.45 m, true position 8.56 m |
+
+The noise is random, so every run is a little different.
+
+## Step 5. Record a run for step 03
+
+Start again as in step 4. Before driving, run this in a fourth terminal, and stop it with Ctrl+C at the end:
+
+```bash
+ros2 bag record -o run1 /odom_noisy /ground_truth /door
+```
+
+## Think about it
+
+1. Put the doors at equal distances, in `corridor.py` and `corridor.sdf`. What happens to the belief, and why?
+2. Set `P_DOOR_AT_WALL` to 0.7, the same as `P_DOOR_AT_DOOR`. What does the sensor tell you now?
+3. The corridor has 201 cells. How many would I need for x, y and θ in a whole building?
+
+Question 3 is why the next step uses a bell curve instead of cells: the Kalman filter.

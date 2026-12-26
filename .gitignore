@@ -39,7 +39,6 @@ rosbag2_*/
 **/ws*/my_*.yaml
 
 # Steps not finished yet stay on this computer. Delete a line when that step is done.
-/02_bayes_filter/
 /03_kalman_filter_ekf/
 /04_ekf_slam/
 /05_unscented_kf/

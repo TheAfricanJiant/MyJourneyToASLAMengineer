@@ -2,7 +2,7 @@
 
 From Kalman filters to my own SLAM system on ROS 2.
 
-**Done: 1 of 14** · **Now: 02 · Bayes filter** · [My projects ↓](#my-projects)
+**Done: 2 of 14** · **Now: 03 · Kalman filter & EKF** · [My projects ↓](#my-projects)
 
 ![Roadmap](roadmap.png)
 
@@ -14,8 +14,8 @@ Open a step and tick its list from top to bottom. 👉 now, ⬜ to do, ✅ done.
 | | Step | Goal |
 |---|---|---|
 | ✅ | [01 · Homogeneous coordinates](01_homogeneous_coordinates/README.md) | Write any robot pose as a matrix, and move between frames by multiplying. ## 22 Dec |
-| 👉 | 02 · Bayes filter | Understand predict and correct: the idea behind every filter in this course. ## 22 Dec|                    
-| ⬜ | 03 · Kalman filter & EKF | Build a real Kalman filter, then see it work on Gazebo data. ## 23 Dec|                        
+| ✅ | [02 · Bayes filter](02_bayes_filter/README.md) | Understand predict and correct: the idea behind every filter in this course. ## 22 Dec|                    
+| 👉 | 03 · Kalman filter & EKF | Build a real Kalman filter, then see it work on Gazebo data. ## 23 Dec|                        
 | ⬜ | 04 · EKF SLAM | Estimate the robot and the map at the same time.##  Dec |                                                        
 | ⬜ | 05 · Unscented Kalman filter | Handle nonlinear models without Jacobians. ## 17 Dec|                                           
 | ⬜ | 06 · Information filter | See the Kalman filter from its other side, and compare the whole family. ## 18 Dec|            
@@ -81,6 +81,14 @@ A step only has the folders it needs. Each project has two ROS 2 workspaces: `ws
 My robot drives a 1 m square in Gazebo. My own 3×3 matrices from lecture 2 turn its wheel movements into a pose, drawn live on the right. After the square, mine is at (−0.01, 0.01) and the truth at (−0.02, 0.02): 1 cm apart.
 
 [Step](01_homogeneous_coordinates/README.md) · [Solutions](01_homogeneous_coordinates/2_solutions/solutions01.md) · [Project guide](01_homogeneous_coordinates/4_project/project01.md) · [Code](01_homogeneous_coordinates/4_project/ws01_solution/src/my_robot)
+
+### 02 · Which door is this?
+
+![My robot drives the corridor; its belief is drawn right under it](02_bayes_filter/4_project/images/corridor.gif)
+
+My robot drives down a corridor with three doors. It only has noisy wheels and a door sensor that is often wrong. My Bayes filter starts with "I could be anywhere" (blue, flat), and every door makes the belief sharper, until one peak sits on the robot (red). At the end: best guess 9.40 m, true 9.50 m.
+
+[Step](02_bayes_filter/README.md) · [Solutions](02_bayes_filter/2_solutions/solutions02.md) · [Project guide](02_bayes_filter/4_project/project02.md) · [Code](02_bayes_filter/4_project/ws02_solution/src/my_robot)
 
 ## About
 

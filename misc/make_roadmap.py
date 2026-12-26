@@ -4,7 +4,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-DONE = {1}
+DONE = {1, 2}
 ROWS = [  # title, colour, [(step, text, star)]
     ('Foundations', '#2a64ad', [(1, 'Homogeneous\ncoordinates', 0), (2, 'Bayes filter', 0)]),
     ('Kalman filters', '#0f7a6e', [(3, 'Kalman filter\n& EKF', 0), (4, 'EKF SLAM', 0), (5, 'Unscented KF', 0),

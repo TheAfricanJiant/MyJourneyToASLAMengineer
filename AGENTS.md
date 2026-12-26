@@ -28,7 +28,7 @@ Self-study of Stachniss's Robot Mapping course, ending in the student's own ROS 
   1. Delete its line in `.gitignore`.
   2. Mark it ✅ in the main README (and 👉 on the next step). Set `DONE` in `misc/make_roadmap.py` and redraw.
   3. Add it under "My projects" (just above About): 2 to 3 lines of summary with numbers, and a GIF.
-  4. Make the GIF like `misc/film01.py` does: a camera in a copy of the world, record a bag, play it through the student's tracker, Gazebo picture and live plot side by side, compressed with ffmpeg (palette, 900 px wide, under about 1 MB).
+  4. Make the GIF with a short `misc/filmNN.py` on top of `misc/film.py` (camera in a copy of the world, bag, played through the student's node, ffmpeg; under about 1 MB). Pick the layout that explains the step: 01 is side by side, 02 stacks the camera over the belief with the same x axis. Camera heights that are multiples of 8 avoid broken pixel rows.
 - Links to unfinished steps stay in the .md files on disk. `misc/hide_unfinished.py` is a git clean filter (`.gitattributes`) that makes them plain text on GitHub. A new clone needs it once: `git config filter.unfinished.clean "python3 misc/hide_unfinished.py %f"`.
 - Plots in the projects are live windows (`LIVE` in `pose_tracker.py`): move existing lines, don't redraw, so no sensor message is dropped.
 - `hardware/` real robots
