@@ -48,6 +48,17 @@ A filter needs two inputs: motion `u` and a measurement `z`.
 
 The sensor is the small red cube. It is a lidar that only looks to the left. A wall is 0.5 m away, and an open door is far away.
 
+> **🧠 Need to know: how 5 beams become "door" or "no door"**
+>
+> ![A full lidar, then my 5-beam sensor, then only the middle beam becomes /door](images/side_sensor.gif)
+>
+> 1. **Nothing is cut out of a big scan.** A full lidar (step 08) sends a beam every few degrees, all around. Mine is set in the [URDF](ws02_solution/src/my_robot/urdf/my_robot.urdf.xacro) to send only **5 beams**, between −0.03 and +0.03 rad (±1.7°), pointing left. So `/side_range` already holds just 5 distances.
+> 2. **Keep the middle one.** [door_sensor.py](ws02_solution/src/my_robot/my_robot/door_sensor.py) takes `msg.ranges[len(msg.ranges) // 2]`, which is `ranges[2]`. It points straight left.
+> 3. **Far means door.** Wall: about 0.5 m. Door: nothing is hit within 4 m, so Gazebo sends `inf`. Anything over 1 m counts as a door.
+> 4. **Make it bad on purpose.** Gazebo is too perfect, so the node says "door" with p = 0.7 at a door and p = 0.2 at a wall, the numbers from sheet 2. That's why `/door` is sometimes wrong, and why the filter is needed.
+>
+> Remade with `python3 misc/draw_side_sensor.py` (top view, no ROS).
+
 Gazebo's wheels and sensor are almost perfect. Two small nodes make them as bad as real ones, so I know exactly how big the noise is:
 
 | Node | In → out | What it does |

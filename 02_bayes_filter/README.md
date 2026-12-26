@@ -28,6 +28,8 @@ Understand predict and correct: the idea behind every filter in this course.
 
 **🤖 Project guide: [project02.md](4_project/project02.md)** · [finished version](4_project/ws02_solution/src/my_robot)
 
+🧠 Need to know: [how the side sensor's 5 beams become "door"](4_project/project02.md#where-do-the-measurements-come-from) (animation)
+
 - [ ] Copy the robot (step 1)
 - [ ] Write `motion_model.py` and see the banana (steps 2 and 3)
 - [ ] Write `bayes.py` and pass the tests (step 3)
