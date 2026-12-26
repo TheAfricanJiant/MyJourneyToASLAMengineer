@@ -44,3 +44,8 @@ Don't reorder the prediction → correction → plot calls in the main scripts.
 - Unobserved landmarks start at `INF` covariance; initialize on first observation.
 - Normalize bearings after every subtraction and after updating theta; average angles with atan2.
 - Sheet 7 covers both grid maps (step 08) and the particle filter (step 09).
+
+## Code the student reads
+
+- Nodes have no plotting code. All drawing sits in `my_robot/plots.py`, a helper the node imports (`PathPlot`, `BeliefPlot`, ...).
+- Every project guide has a "Build it by hand" arrow chart made from the imports. After changing a guide's `Create` lines or a package's imports, run `python3 misc/make_build_order.py`.

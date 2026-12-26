@@ -17,6 +17,7 @@ from matplotlib.figure import Figure
 
 import film  # first: it hides the screen from my nodes
 import my_robot.pose_tracker as tracker
+import my_robot.plots as plots
 
 OUT = os.path.join(film.REPO, '01_homogeneous_coordinates', '4_project', 'images', 'square.gif')
 # A camera above and behind the square, looking at it
@@ -29,7 +30,7 @@ def make_frames(folder):
     track = tracker.PoseTracker()
     fig = Figure(figsize=(6.4, 4.8), dpi=100)
     canvas = FigureCanvasAgg(fig)
-    lines = tracker.make_plot(fig.add_subplot())
+    lines = plots.make_plot(fig.add_subplot())
     fig.tight_layout()
     count, size = 0, None
     with open(os.path.join(folder, 'frames.rgb'), 'wb') as frames:
@@ -39,7 +40,7 @@ def make_frames(folder):
             elif topic == '/ground_truth':
                 track.on_truth(msg)
             elif track.true_path:
-                tracker.show_paths(lines, track.my_path, track.true_path)
+                plots.show_paths(lines, track.my_path, track.true_path)
                 frame = np.hstack([film.picture(msg), film.figure_pixels(canvas)[:msg.height]])
                 frames.write(frame.tobytes())
                 size, count = (frame.shape[1], frame.shape[0]), count + 1

@@ -75,6 +75,31 @@ Gazebo's wheels and sensor are almost perfect. Two small nodes make them as bad 
 | Correct: the sensor says colored | The sensor says door |
 | Odometry model (slides 18 and 19) | `motion_model.py` |
 
+<!-- build-order -->
+## Build it by hand: which files, in which order
+
+Start at the top. Each file only needs the files above it. ✍ = I write it, 📦 = copied in step 1 (I can read it, but don't have to).
+
+```text
+ ✍  bayes.py           The Bayes filter: predict and correct (lecture 3, …
+ 📦 corridor.py        The map and the door sensor model
+ 📦 geometry.py        Lecture 2 in Python: poses as homogeneous matrices
+      ▼
+ ✍  motion_model.py    The odometry motion model (lecture 3, slides 18 and 19)
+ 📦 plots.py           All the drawing for corridor_filter.py
+      ▼
+ 📦 banana.py          First pass noise against the motion model: 1000 …
+ 📦 corridor_filter.py Where in the corridor am I? A 1D Bayes filter on …
+ 📦 noisy_odometry.py  /odom -> /odom_noisy
+      ▼
+    ros2 run my_robot noisy_odometry
+    ros2 run my_robot corridor_filter
+    ros2 run my_robot banana
+```
+
+Check each ✍ file before the next: `pytest test/test_filter.py`.
+<!-- /build-order -->
+
 ## Step 1. Copy the robot
 
 Copy everything, then delete the two files I write myself.
@@ -157,6 +182,25 @@ def correct(belief, likelihood):
     return new_belief / new_belief.sum()
 ```
 
+> **🧠 Need to know: this is slide 10, line by line**
+>
+> ![Slide 10: the prediction and the correction step](images/slide10.png)
+>
+> The corridor is cut into cells 5 cm wide, so `positions` is a list of x values and `belief[i]` is the chance that I am at `positions[i]`. On a grid, **the integral becomes a sum over the cells**.
+>
+> | Slide 10 | In `bayes.py` |
+> |---|---|
+> | bel(x<sub>t-1</sub>), the old belief | `belief` |
+> | ∫ … dx<sub>t-1</sub>: go over every old place | `for x_prev, p in zip(positions, belief):` and `+=` |
+> | p(x<sub>t</sub> \| u<sub>t</sub>, x<sub>t-1</sub>): where can I land from `x_prev`? | `np.exp(-0.5 * ((positions - (x_prev + moved)) / sigma) ** 2)`, a bell curve around `x_prev + moved` |
+> | bel̄(x<sub>t</sub>), the predicted belief | what `predict` returns |
+> | p(z<sub>t</sub> \| x<sub>t</sub>): how well each place explains the reading | `likelihood`, made by `corridor.py`: 0.7 or 0.2 if the sensor said door, 0.3 or 0.8 if not |
+> | η · … · bel̄(x<sub>t</sub>) | `likelihood * belief`, then `/ new_belief.sum()` |
+>
+> - **η is just "divide by the sum"**, so the chances add up to 1 again.
+> - The bell curve has no 1/(σ√2π) in front. It is the same number for every cell, so the divide by the sum removes it anyway.
+> - `u_t` is `moved` and `sigma`. Both come from the motion model of step 2.
+
 Build and test:
 
 ```bash
@@ -187,7 +231,7 @@ source /opt/ros/jazzy/setup.bash && source install/setup.bash
 
 Start terminal 2 before 3. A plot window opens and shows the belief live while the robot drives. After about 35 seconds the robot stops. Press **Ctrl+C** in terminal 2, and it saves `belief.png`.
 
-The filter is in [corridor_filter.py](ws02_solution/src/my_robot/my_robot/corridor_filter.py). These are the lines that matter:
+The filter is in [corridor_filter.py](ws02_solution/src/my_robot/my_robot/corridor_filter.py). All the drawing is in the helper [plots.py](ws02_solution/src/my_robot/my_robot/plots.py), so the node has no plotting code: one line, `BeliefPlot(...)`, opens the live window and saves `belief.png`. These are the lines that matter:
 
 ```python
 # Predict with the motion. Sigma can't be much smaller than a cell

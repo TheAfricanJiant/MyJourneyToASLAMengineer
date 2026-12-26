@@ -25,6 +25,25 @@ Both contain a package called `my_robot`. **Source only one of them in a termina
 | Exercise 3(b): relative pose | How far have I driven since this corner? |
 | The inverse (Q2) | Where is the red box, seen from the robot? |
 
+<!-- build-order -->
+## Build it by hand: which files, in which order
+
+Start at the top. Each file only needs the files above it. ✍ = I write it, 📦 = copied in step 1 (I can read it, but don't have to).
+
+```text
+ ✍  geometry.py     Lecture 2 in Python: poses as homogeneous matrices
+ 📦 plots.py        All the drawing for pose_tracker.py
+      ▼
+ ✍  pose_tracker.py Work out the robot's pose from its wheels, using only …
+ 📦 drive_square.py Drive a 1 m square: (move 1 m, turn 90 degrees) four …
+      ▼
+    ros2 run my_robot pose_tracker
+    ros2 run my_robot drive_square
+```
+
+Check each ✍ file before the next: `pytest test/test_geometry.py`.
+<!-- /build-order -->
+
 ## Step 1. Copy the robot
 
 The robot, world and launch files are ROS setup, not lecture 2, so copy them. Then delete the two files I write myself.
@@ -103,7 +122,7 @@ python3 -m pytest test
 
 ## Step 4. Write the pose tracker
 
-Create `ws01/src/my_robot/my_robot/pose_tracker.py`. Copy the ROS parts from [the solution](ws01_solution/src/my_robot/my_robot/pose_tracker.py), but type these two parts yourself, because they are the lecture.
+Create `ws01/src/my_robot/my_robot/pose_tracker.py`. Copy the ROS parts from [the solution](ws01_solution/src/my_robot/my_robot/pose_tracker.py), but type these two parts yourself, because they are the lecture. All the drawing is in the helper [plots.py](ws01_solution/src/my_robot/my_robot/plots.py), already copied: one line, `PathPlot(...)`, opens the live window and saves `path.png`, so you never write plotting code.
 
 **From wheels to pose** (exercise 2 and chaining):
 

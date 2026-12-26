@@ -50,6 +50,8 @@ cd 01_homogeneous_coordinates/3_code/octave && octave --no-gui main.m
 
 **🤖 Project guide: [project01.md](4_project/project01.md)** · [finished version](4_project/ws01_solution/src/my_robot)
 
+🧭 Build it by hand: [which files to write, in which order](4_project/project01.md#build-it-by-hand-which-files-in-which-order) (arrow chart)
+
 - [ ] Copy the robot and see it in Gazebo (steps 1 and 2)
 - [ ] Write `geometry.py` and pass the test (step 3)
 - [ ] Write `pose_tracker.py` (step 4)

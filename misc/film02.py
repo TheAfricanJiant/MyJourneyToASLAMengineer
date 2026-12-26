@@ -17,6 +17,7 @@ from matplotlib.figure import Figure
 
 import film  # first: it hides the screen from my nodes
 import my_robot.corridor_filter as cf
+import my_robot.plots as plots
 from my_robot.corridor import LENGTH
 
 OUT = os.path.join(film.REPO, '02_bayes_filter', '4_project', 'images', 'corridor.gif')
@@ -41,7 +42,7 @@ def make_frames(folder):
     canvas = FigureCanvasAgg(fig)
     left, right = corridor_pixels()
     ax = fig.add_axes([left, 0.17, right - left, 0.70])  # same x as the picture
-    parts = cf.make_plot(ax)
+    parts = plots.make_plot(ax)
     ax.set(ylabel='', yticks=[])  # only the shape of the belief matters here
     count = 0
     with open(os.path.join(folder, 'frames.rgb'), 'wb') as frames:
@@ -54,7 +55,7 @@ def make_frames(folder):
                 node.on_odom(msg)
             elif node.history:
                 belief, true_x = node.history[-1]
-                cf.show_belief(parts, node.positions, belief, true_x, len(node.history) - 1)
+                plots.show_belief(parts, node.positions, belief, true_x, len(node.history) - 1)
                 frames.write(np.vstack([film.picture(msg), film.figure_pixels(canvas)]).tobytes())
                 count += 1
     best = node.positions[node.belief.argmax()]
