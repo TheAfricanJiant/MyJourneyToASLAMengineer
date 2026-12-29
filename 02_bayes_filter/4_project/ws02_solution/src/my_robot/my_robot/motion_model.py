@@ -28,6 +28,8 @@ def noise_sizes(r1, t, r2):
 
 
 def sample_motion(pose, motion, rng):
-    """Move a pose by a motion with random noise added. Slide 19."""
+    """Move a pose by a motion with random noise added. Slide 19.
+    rng.normal(loc, scale) is a NumPy random-number function that picks values from a bell curve (Gaussian / normal distribution) instead of returning exact numbers."""
+
     r1, t, r2 = rng.normal(motion, noise_sizes(*motion))
     return t2v(v2t(pose) @ v2t([0, 0, r1]) @ v2t([t, 0, 0]) @ v2t([0, 0, r2]))

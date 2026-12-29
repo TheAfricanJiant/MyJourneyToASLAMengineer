@@ -6,8 +6,10 @@ compressed into a small GIF with ffmpeg. No window opens.
 """
 import os
 import re
+import shutil
 import signal
 import subprocess
+import tempfile
 import time
 
 import numpy as np
@@ -33,7 +35,26 @@ def camera(pose, fov, width, height):
   </world>'''
 
 
-def record(folder, world, cam, topics, drive):
+# Cameras straight down. A view: x, y of the middle, half the width seen, height, picture size
+PILLAR_VIEW = (4.0, 2.4, 6.2, 9.0, 480, 416)   # the 8 m x 5 m lap of steps 03 to 07
+HOUSE_VIEW = (3.45, 1.95, 6.6, 20.0, 480, 376)  # the house of steps 08 to 14 (high: walls barely lean)
+W, H = PILLAR_VIEW[4:]
+
+
+def top_camera(view=PILLAR_VIEW):
+    x, y, half, z, w, h = view
+    return camera(f'{x} {y} {z} 0 1.5708 1.5708', 2 * np.arctan(half / z), w, h)
+
+
+def top_view(ax, view=PILLAR_VIEW):
+    """Make a plot cover exactly the ground the top camera sees, with no ticks."""
+    x, y, half, _, w, h = view
+    ax.set(xlim=(x - half, x + half), ylim=(y - half * h / w, y + half * h / w),
+           xticks=[], yticks=[], xlabel='', ylabel='')
+    ax.set_aspect('auto')
+
+
+def record(folder, world, cam, topics, drive, args=(), launch='sim.launch.py'):
     """Start Gazebo with the camera, record the topics while `drive` runs."""
     text = open(os.path.join(get_package_share_directory('my_robot'), 'worlds', world)).read()
     world_file = os.path.join(folder, 'film.sdf')
@@ -43,8 +64,8 @@ def record(folder, world, cam, topics, drive):
 
     quiet = dict(start_new_session=True, env=dict(os.environ, DISPLAY=DISPLAY),
                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    jobs = [subprocess.Popen(['ros2', 'launch', 'my_robot', 'sim.launch.py', 'gui:=false',
-                              f'world:={world_file}'], **quiet),
+    jobs = [subprocess.Popen(['ros2', 'launch', 'my_robot', launch, 'gui:=false',
+                              f'world:={world_file}', *args], **quiet),
             subprocess.Popen(['ros2', 'run', 'ros_gz_bridge', 'parameter_bridge',
                               '/film/image@sensor_msgs/msg/Image[gz.msgs.Image'], **quiet)]
     try:
@@ -94,3 +115,21 @@ def compress(frames_file, size, out, width=900):
                     '[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
                     out], check=True)
     print(f'Saved {out} ({os.path.getsize(out) / 1e6:.1f} MB)')
+
+
+def run(world, cam, topics, drive, make_frames, out, args=(), launch='sim.launch.py'):
+    """Record, make the frames, compress. With FILM_BAG=<folder> the recording is kept
+    there, and reused next time: only the drawing runs again."""
+    keep = os.environ.get('FILM_BAG')
+    folder = keep or tempfile.mkdtemp()
+    try:
+        if not os.path.isdir(os.path.join(folder, 'bag')):
+            os.makedirs(folder, exist_ok=True)
+            record(folder, world, cam, topics, drive, args, launch)
+        size = make_frames(folder)
+        compress(os.path.join(folder, 'frames.rgb'), size, out)
+    finally:
+        if keep:
+            os.remove(os.path.join(folder, 'frames.rgb'))
+        else:
+            shutil.rmtree(folder)
