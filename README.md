@@ -2,7 +2,7 @@
 
 From Kalman filters to my own SLAM system on ROS 2.
 
-**Done: 2 of 14** · **Now: 03 · Kalman filter & EKF** · [My projects ↓](#my-projects)
+**Done: 3 of 14** · **Now: 04 · EKF SLAM** · [My projects ↓](#my-projects)
 
 ![Roadmap](roadmap.png)
 
@@ -15,8 +15,8 @@ Open a step and tick its list from top to bottom. 👉 now, ⬜ to do, ✅ done.
 |---|---|---|
 | ✅ | [01 · Homogeneous coordinates](01_homogeneous_coordinates/README.md) | Write any robot pose as a matrix, and move between frames by multiplying. ## 22 Dec |
 | ✅ | [02 · Bayes filter](02_bayes_filter/README.md) | Understand predict and correct: the idea behind every filter in this course. ## 22 Dec|                    
-| 👉 | 03 · Kalman filter & EKF | Build a real Kalman filter, then see it work on Gazebo data. ## 23 Dec|                        
-| ⬜ | 04 · EKF SLAM | Estimate the robot and the map at the same time.##  Dec |                                                        
+| ✅ | [03 · Kalman filter & EKF](03_kalman_filter_ekf/README.md) | Build a real Kalman filter, then see it work on Gazebo data. ## 23 Dec|                        
+| 👉 | 04 · EKF SLAM | Estimate the robot and the map at the same time.##  Dec |                                                        
 | ⬜ | 05 · Unscented Kalman filter | Handle nonlinear models without Jacobians. ## 17 Dec|                                           
 | ⬜ | 06 · Information filter | See the Kalman filter from its other side, and compare the whole family. ## 18 Dec|            
 | ⬜ | 07 · ⭐ ROS 2: my filter vs robot_localization | Put my filter in a ROS 2 node and measure it against the standard package. ## 18 Dec | 
@@ -89,6 +89,14 @@ My robot drives a 1 m square in Gazebo. My own 3×3 matrices from lecture 2 turn
 My robot drives down a corridor with three doors. It only has noisy wheels and a door sensor that is often wrong. My Bayes filter starts with "I could be anywhere" (blue, flat), and every door makes the belief sharper, until one peak sits on the robot (red). At the end: best guess 9.40 m, true 9.50 m.
 
 [Step](02_bayes_filter/README.md) · [Solutions](02_bayes_filter/2_solutions/solutions02.md) · [Project guide](02_bayes_filter/4_project/project02.md) · [Code](02_bayes_filter/4_project/ws02_solution/src/my_robot)
+
+### 03 · Where am I among the pillars?
+
+![Left: Gazebo from above. Right: what my EKF thinks, live](03_kalman_filter_ekf/4_project/images/pillars.gif)
+
+First the plain Kalman filter, from the Gaussians up: it follows a straight drive (9 cm off) but breaks in a circle (2.7 m off). Then the EKF, the same filter with `g` and `G` swapped in. In Gazebo my robot only has noisy wheels and a range-and-bearing sensor for eight pillars. Odometry alone is 1.38 m off on average, my EKF 0.21 m, and the truth sits inside its 95% ellipse 96% of the time.
+
+[Step](03_kalman_filter_ekf/README.md) · [Solutions](03_kalman_filter_ekf/2_solutions/solutions03.md) · [Project guide](03_kalman_filter_ekf/4_project/project03.md) · [Code](03_kalman_filter_ekf/4_project/ws03_solution/src/my_robot)
 
 ## About
 
